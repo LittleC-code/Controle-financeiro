@@ -1,0 +1,43 @@
+{
+  "name": "controle-financeiro",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Monorepositório do sistema web Orbe de controle financeiro pessoal.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace=@orbe/api & npm run dev --workspace=@orbe/web",
+    "dev:web": "npm run dev --workspace=@orbe/web",
+    "dev:api": "npm run dev --workspace=@orbe/api",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present",
+    "test:e2e": "npm run test:e2e --workspace=@orbe/web",
+    "test:integration": "npm run test:integration --workspace=@orbe/api",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "npm run db:generate --workspace=@orbe/api",
+    "db:migrate": "npm run db:migrate --workspace=@orbe/api",
+    "db:migrate:test": "npm run db:migrate:test --workspace=@orbe/api",
+    "db:seed": "npm run db:seed --workspace=@orbe/api",
+    "db:seed:test": "npm run db:seed:test --workspace=@orbe/api",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.5",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,json,css,md,yml,yaml}": "prettier --write"
+  }
+}

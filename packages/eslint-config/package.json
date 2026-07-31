@@ -1,0 +1,13 @@
+{
+  "name": "@orbe/eslint-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.34.0",
+    "typescript-eslint": "^8.41.0"
+  }
+}

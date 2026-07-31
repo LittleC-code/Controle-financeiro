@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*.local
+!.env.example
+apps/api/prisma/*.db
+apps/api/prisma/*.db-journal
+backups/*
+!backups/.gitkeep
+*.log
+.DS_Store
+.idea/
+.vscode/
+
