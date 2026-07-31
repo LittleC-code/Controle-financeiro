@@ -66,5 +66,5 @@ Consulte [segurança](docs/security.md), [arquitetura](docs/architecture.md) e
 ## Estado da validação
 
 Lint, typecheck, testes unitários, teste de integração, testes responsivos e builds foram aprovados no
-ambiente disponível. A validação com PostgreSQL real, Docker, restauração completa e fluxos autenticados
-de ponta a ponta requer Docker, que não está instalado neste host. Veja [relatório final](docs/final-report.md).
+ambiente local. PostgreSQL real, Docker e os fluxos autenticados integrados também fazem parte da
+validação descrita no [relatório final](docs/final-report.md).

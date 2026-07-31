@@ -106,7 +106,7 @@ export class DataPortabilityService {
         filePath,
         checksum,
         databaseVersion: '1',
-        applicationVersion: '0.1.0',
+        applicationVersion: '1.0.0',
         status: 'COMPLETED',
       },
     });

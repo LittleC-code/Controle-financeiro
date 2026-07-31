@@ -10,6 +10,11 @@ if (-not $DatabaseUrl) { throw 'DATABASE_URL não foi definida.' }
 if (-not (Test-Path -LiteralPath $BackupPath -PathType Leaf)) { throw 'Arquivo de backup não encontrado.' }
 if (-not (Get-Command pg_restore -ErrorAction SilentlyContinue)) { throw 'pg_restore não está disponível no PATH.' }
 
+$databaseUri = [System.UriBuilder]$DatabaseUrl
+$databaseUri.Query = (($databaseUri.Query.TrimStart('?') -split '&') |
+  Where-Object { $_ -and -not $_.StartsWith('schema=', [System.StringComparison]::OrdinalIgnoreCase) }) -join '&'
+$postgresClientUrl = $databaseUri.Uri.AbsoluteUri
+
 $resolvedRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\backups'))
 $resolvedBackup = [System.IO.Path]::GetFullPath($BackupPath)
 if (-not $resolvedBackup.StartsWith($resolvedRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
@@ -22,7 +27,6 @@ $expected = ((Get-Content -LiteralPath $checksumPath -Raw).Trim() -split '\s+')[
 $actual = (Get-FileHash -LiteralPath $resolvedBackup -Algorithm SHA256).Hash.ToLowerInvariant()
 if ($expected -ne $actual) { throw 'Checksum inválido. A restauração foi interrompida.' }
 
-pg_restore --dbname=$DatabaseUrl --clean --if-exists --single-transaction $resolvedBackup
+pg_restore --dbname=$postgresClientUrl --clean --if-exists --single-transaction $resolvedBackup
 if ($LASTEXITCODE -ne 0) { throw 'Falha na restauração; a transação foi revertida.' }
 Write-Output 'Restauração concluída e checksum validado.'
-

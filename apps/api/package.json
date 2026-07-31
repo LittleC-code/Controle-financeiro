@@ -1,6 +1,6 @@
 {
   "name": "@orbe/api",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "nest start --watch",
@@ -13,9 +13,9 @@
     "test:integration": "jest --config test/jest-e2e.json --runInBand",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
-    "db:migrate:test": "prisma migrate deploy",
+    "db:migrate:test": "node scripts/run-test-database.cjs migrate",
     "db:seed": "tsx prisma/seed.ts",
-    "db:seed:test": "tsx prisma/seed.ts"
+    "db:seed:test": "node scripts/run-test-database.cjs seed"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.6",

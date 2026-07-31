@@ -2,21 +2,21 @@
 
 Verificação executada em 31/07/2026 (America/Sao_Paulo).
 
-| Ferramenta     | Resultado                                                              |
-| -------------- | ---------------------------------------------------------------------- |
-| Sistema        | Windows / PowerShell                                                   |
-| Node.js        | `v22.22.3`                                                             |
-| npm            | `10.9.8`                                                               |
-| Corepack       | `0.34.6`                                                               |
-| PNPM           | Não disponível; tentativa via Corepack bloqueada pela cadeia TLS local |
-| Docker         | Não instalado ou fora do `PATH`                                        |
-| Docker Compose | Não instalado ou fora do `PATH`                                        |
-| Git            | `2.54.0.windows.1`                                                     |
+| Ferramenta     | Resultado            |
+| -------------- | -------------------- |
+| Sistema        | Windows / PowerShell |
+| Node.js        | `v22.22.3`           |
+| npm            | `10.9.8`             |
+| Corepack       | `0.34.6`             |
+| PNPM           | `10.15.0`            |
+| Docker         | `29.6.2`             |
+| Docker Compose | `v5.3.1`             |
+| PostgreSQL CLI | `17.10`              |
+| Git            | `2.54.0.windows.1`   |
 
 ## Impacto conhecido
 
-O código, a configuração e os testes que não dependem de contêineres podem ser executados neste
-ambiente. A subida do PostgreSQL por Docker, migrações contra um banco real e a validação integrada
-dos três serviços exigem Docker Desktop (ou Docker Engine + Compose). O projeto mantém compatibilidade
-com PNPM Workspaces; durante a preparação local, comandos equivalentes do npm podem ser usados porque
-o PNPM não está disponível.
+O Docker Desktop usa o backend WSL 2 e está operacional. O ambiente dispõe de bancos PostgreSQL
+separados para desenvolvimento (`localhost:5432`) e testes (`localhost:5433`), além do PNPM esperado
+pelo manifesto do monorepositório. `pg_dump` e `pg_restore` estão instalados no PATH do usuário para
+os fluxos de backup físico e restauração.
