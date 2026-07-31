@@ -39,6 +39,32 @@
   a aplicação não usa RSC/SSR. Não há vulnerabilidade crítica reportada.
 - Não houve deploy nem validação em dispositivo físico.
 
+## Problemas encontrados e correções
+
+- A cadeia TLS local impediu inicialmente o download; a instalação foi repetida com o repositório de
+  certificados confiáveis do Windows, sem desativar a validação TLS.
+- O bundle visual inicial ultrapassava 500 KB; React, consultas e gráficos foram separados em chunks menores.
+- O navegador Playwright não estava instalado; o Chromium de teste foi instalado e a regressão passou.
+- O Docker e o PNPM não estão disponíveis, condição registrada em `docs/environment.md`.
+
+## Backups, commits e tags
+
+Nenhum backup operacional foi criado porque não há banco PostgreSQL em execução. Foram entregues scripts de
+backup/restauração e backup por usuário na API, ainda pendentes de validação real.
+
+Commits:
+
+- `9095a64` — inicialização do monorepositório;
+- `2e02c96` — backend e domínio financeiro;
+- `a0f5b7f` — frontend responsivo e PWA;
+- `27bdf84` — documentação e pipeline.
+
+Tags: `baseline-v0.0.0`, `checkpoint-infrastructure`, `checkpoint-backend-architecture`,
+`checkpoint-authentication`, `checkpoint-financial-domain`, `checkpoint-frontend-architecture`,
+`checkpoint-financial-pages`, `checkpoint-dashboard-reports`, `checkpoint-pwa`, `checkpoint-responsive`,
+`checkpoint-tests`, `checkpoint-ci` e `v0.1.0`. A tag `v1.0.0` não foi criada porque a validação integral está
+pendente.
+
 Versão do código: `0.1.0`. Artefatos de build: `apps/web/dist` e `apps/api/dist`.
 
 **O projeto não foi validado integralmente.**
