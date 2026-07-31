@@ -1,0 +1,10 @@
+services:
+  database:
+    restart: always
+    ports: []
+  api:
+    restart: always
+    environment:
+      NODE_ENV: production
+  web:
+    restart: always
