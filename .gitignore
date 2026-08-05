@@ -6,6 +6,8 @@ test-results/
 .env
 .env.*.local
 !.env.example
+.dev.vars
+.wrangler/
 .docker/*.crt
 docker-compose.override.yml
 apps/api/prisma/*.db

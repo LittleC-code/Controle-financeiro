@@ -1609,6 +1609,43 @@ textarea:focus-visible {
   grid-column: -3 / -1;
   justify-content: flex-end;
 }
+.open-finance-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 15px;
+  box-shadow: none;
+}
+.open-finance-card__icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.open-finance-card__copy h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+.open-finance-card__copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.open-finance-card__notice {
+  grid-column: 2 / -1;
+  margin: -4px 0 0;
+  font-size: 11px;
+  color: var(--green);
+}
+.open-finance-card__notice--error {
+  color: var(--coral);
+}
 .accounts-total {
   min-height: 155px;
   position: relative;
@@ -2769,6 +2806,17 @@ textarea:focus-visible {
   .inline-create--wide .inline-create__actions,
   .inline-create__actions {
     grid-column: auto;
+  }
+  .open-finance-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 16px;
+  }
+  .open-finance-card__action,
+  .open-finance-card__notice {
+    grid-column: 1 / -1;
+  }
+  .open-finance-card__action .button {
+    width: 100%;
   }
   .account-grid,
   .budget-grid,

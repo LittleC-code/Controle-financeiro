@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { usePreferences } from '../app/preferences-context';
+import { OpenFinanceConnect } from '../components/open-finance-connect';
 import { Button, Card, EmptyState, ErrorNotice, PageHeader, Skeleton } from '../components/ui';
 import { api } from '../lib/api';
 import { formatMoney, moneyToCents } from '../lib/format';
@@ -123,6 +124,7 @@ export function AccountsPage() {
           </form>
         </Card>
       )}
+      <OpenFinanceConnect />
       <Card className="accounts-total">
         <div>
           <span>Saldo consolidado</span>

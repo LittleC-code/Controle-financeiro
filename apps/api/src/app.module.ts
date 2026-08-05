@@ -15,6 +15,7 @@ import { RecurringTransactionsModule } from './recurring-transactions/recurring-
 import { ReportsModule } from './reports/reports.module';
 import { DataPortabilityModule } from './data-portability/data-portability.module';
 import { HealthModule } from './health/health.module';
+import { PluggyModule } from './pluggy/pluggy.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { HealthModule } from './health/health.module';
     ReportsModule,
     DataPortabilityModule,
     HealthModule,
+    PluggyModule,
   ],
   providers: [
     { provide: APP_GUARD, useClass: ThrottlerGuard },

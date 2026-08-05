@@ -4,6 +4,9 @@ const requiredInProduction = [
   'SESSION_SECRET',
   'COOKIE_SECRET',
   'PASSWORD_RESET_SECRET',
+  'CLIENT_ID',
+  'CLIENT_SECRET',
+  'PLUGGY_WEBHOOK_SECRET',
 ] as const;
 
 export interface AppConfig {
@@ -14,6 +17,9 @@ export interface AppConfig {
   sessionSecret: string;
   cookieSecret: string;
   passwordResetSecret: string;
+  pluggyClientId: string;
+  pluggyClientSecret: string;
+  pluggyWebhookSecret: string;
   backupDirectory: string;
   maxImportFileSizeMb: number;
 }
@@ -37,6 +43,9 @@ export function loadConfig(): AppConfig {
     sessionSecret: process.env.SESSION_SECRET ?? 'development-session-secret-change-me',
     cookieSecret: process.env.COOKIE_SECRET ?? 'development-cookie-secret-change-me',
     passwordResetSecret: process.env.PASSWORD_RESET_SECRET ?? 'development-reset-secret-change-me',
+    pluggyClientId: process.env.CLIENT_ID ?? '',
+    pluggyClientSecret: process.env.CLIENT_SECRET ?? '',
+    pluggyWebhookSecret: process.env.PLUGGY_WEBHOOK_SECRET ?? '',
     backupDirectory: process.env.BACKUP_DIRECTORY ?? './backups',
     maxImportFileSizeMb: Number(process.env.MAX_IMPORT_FILE_SIZE_MB ?? 10),
   };

@@ -15,7 +15,12 @@ Prefixo: `/api/v1`. Documentação interativa: `/api/docs`.
 | Relatórios     | `GET /reports/summary`, `/categories`, `/evolution`, `/cash-flow`, `/budget-comparison`                                          |
 | Portabilidade  | `GET /exports/csv`, `/exports/json`, `POST /imports/csv`, `/imports/json`                                                        |
 | Backups        | `GET/POST /backups`, `POST /backups/:id/restore`                                                                                 |
+| Pluggy         | `POST /connect-token`, `POST /webhooks/pluggy`                                                                                   |
 | Saúde          | `GET /health`, `/health/database`                                                                                                |
 
 Erros seguem `{ statusCode, message, requestId, timestamp, path }`. Criações de lançamento e transferência
 aceitam `Idempotency-Key`. Valores monetários são números inteiros em centavos.
+
+O webhook da Pluggy é público para sessões, mas exige `Authorization: Bearer
+<PLUGGY_WEBHOOK_SECRET>`. Cadastre somente os eventos `item/created`, `item/updated` e `item/error`
+apontando para a URL HTTPS pública `/api/v1/webhooks/pluggy`.

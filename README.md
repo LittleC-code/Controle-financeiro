@@ -9,11 +9,15 @@ experiência única para desktop e celular.
 - `apps/web`: React 19, TypeScript, Vite, React Router, TanStack Query, React Hook Form, Zod,
   Tailwind CSS, Recharts e PWA.
 - `apps/api`: Node.js, NestJS, Prisma, PostgreSQL, sessão em cookie `HttpOnly`, Argon2 e OpenAPI.
+- `apps/worker`: alternativa de produção no Cloudflare Workers com Hono, D1, R2, Queue e os assets
+  do frontend no mesmo domínio.
 - `packages`: tipos, validações e configurações compartilhadas.
 - `scripts`: backup, restauração, integridade do banco e health check.
 
-Os dados financeiros são persistidos exclusivamente no PostgreSQL. O navegador guarda apenas tema
-e preferência de ocultação de valores; o service worker não armazena respostas da API.
+Na implantação local tradicional, os dados ficam no PostgreSQL. Na implantação Cloudflare, o D1
+guarda os dados financeiros, o R2 guarda backups privados e uma Queue processa webhooks da Pluggy.
+O navegador guarda apenas tema e preferência de ocultação de valores; o service worker não armazena
+respostas da API.
 
 ## Requisitos
 
@@ -33,6 +37,10 @@ e preferência de ocultação de valores; o service worker não armazena respost
 
 Para iniciar todo o conjunto em contêineres, use `docker compose up -d`. O frontend fica em
 `http://localhost:8080`.
+
+Para executar ou publicar a variante Cloudflare, consulte
+[implantação no Cloudflare](docs/cloudflare-deployment.md). O D1 começa vazio por decisão explícita;
+o PostgreSQL e os backups atuais são preservados como opção de retorno durante os testes.
 
 ## Qualidade
 

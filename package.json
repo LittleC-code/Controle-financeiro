@@ -15,6 +15,7 @@
     "dev": "npm run dev --workspace=@orbe/api & npm run dev --workspace=@orbe/web",
     "dev:web": "npm run dev --workspace=@orbe/web",
     "dev:api": "npm run dev --workspace=@orbe/api",
+    "dev:worker": "npm run dev --workspace=@orbe/worker",
     "build": "npm run build --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
@@ -29,13 +30,17 @@
     "db:migrate:test": "npm run db:migrate:test --workspace=@orbe/api",
     "db:seed": "npm run db:seed --workspace=@orbe/api",
     "db:seed:test": "npm run db:seed:test --workspace=@orbe/api",
+    "d1:migrate:local": "npm run db:migrate:local --workspace=@orbe/worker",
+    "d1:migrate:remote": "npm run db:migrate:remote --workspace=@orbe/worker",
+    "deploy:cloudflare": "npm run deploy --workspace=@orbe/worker",
     "prepare": "husky"
   },
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
     "prettier": "^3.6.2",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "wrangler": "^4.119.0"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,json,css,md,yml,yaml}": "prettier --write"

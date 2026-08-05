@@ -1,0 +1,26 @@
+{
+  "name": "@orbe/worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "npm run build --workspace=@orbe/web && wrangler deploy --dry-run --outdir dist",
+    "deploy": "npm run build --workspace=@orbe/web && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply orbe-finance --local",
+    "db:migrate:remote": "wrangler d1 migrations apply orbe-finance --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hono": "4.12.27",
+    "pluggy-sdk": "0.90.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20260804.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7",
+    "wrangler": "4.119.0"
+  }
+}
