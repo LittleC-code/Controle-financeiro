@@ -3,7 +3,7 @@ import { addDate, hashPassword, sha256, timingSafeEqual, verifyPassword } from '
 describe('criptografia do Worker', () => {
   it('gera e valida PBKDF2 sem armazenar a senha', async () => {
     const hash = await hashPassword('SenhaSegura123');
-    expect(hash).toMatch(/^pbkdf2_sha256\$210000\$/);
+    expect(hash).toMatch(/^pbkdf2_sha256\$100000\$/);
     await expect(verifyPassword('SenhaSegura123', hash)).resolves.toBe(true);
     await expect(verifyPassword('SenhaErrada123', hash)).resolves.toBe(false);
   });

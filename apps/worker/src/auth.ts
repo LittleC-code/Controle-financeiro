@@ -50,6 +50,7 @@ export const requireAuth = createMiddleware<AppEnv>(async (c, next) => {
   }
   c.set('sessionId', row.session_id);
   c.set('userId', row.user_id);
+  c.set('tenantId', row.user_id);
   await next();
 });
 

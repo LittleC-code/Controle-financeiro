@@ -1,5 +1,6 @@
-# Copie para .dev.vars apenas no seu computador. Nunca faça commit das credenciais reais.
-CLIENT_ID=SUBSTITUA_PELO_CLIENT_ID_REAL
-CLIENT_SECRET=SUBSTITUA_PELO_CLIENT_SECRET_REAL
-PLUGGY_WEBHOOK_SECRET=SUBSTITUA_POR_UM_SEGREDO_FORTE
-PASSWORD_RESET_SECRET=SUBSTITUA_POR_UM_SEGREDO_FORTE
+# Copie este arquivo para apps/worker/.dev.vars antes de executar o Worker localmente.
+# Estes valores são apenas para desenvolvimento e nunca devem ser usados em produção.
+PASSWORD_RESET_SECRET=local-password-reset-secret-at-least-32-characters
+CLIENT_ID=replace-with-your-pluggy-client-id
+CLIENT_SECRET=replace-with-your-pluggy-client-secret
+PLUGGY_WEBHOOK_SECRET=local-pluggy-webhook-secret-at-least-32-characters

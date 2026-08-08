@@ -9,13 +9,14 @@ experiência única para desktop e celular.
 - `apps/web`: React 19, TypeScript, Vite, React Router, TanStack Query, React Hook Form, Zod,
   Tailwind CSS, Recharts e PWA.
 - `apps/api`: Node.js, NestJS, Prisma, PostgreSQL, sessão em cookie `HttpOnly`, Argon2 e OpenAPI.
-- `apps/worker`: alternativa de produção no Cloudflare Workers com Hono, D1, R2, Queue e os assets
+- `apps/worker`: alternativa de produção no Cloudflare Workers com Hono, D1, Queue, R2 e os assets
   do frontend no mesmo domínio.
 - `packages`: tipos, validações e configurações compartilhadas.
 - `scripts`: backup, restauração, integridade do banco e health check.
 
 Na implantação local tradicional, os dados ficam no PostgreSQL. Na implantação Cloudflare, o D1
-guarda os dados financeiros, o R2 guarda backups privados e uma Queue processa webhooks da Pluggy.
+guarda os dados financeiros, uma Queue processa webhooks da Pluggy e o R2 armazena backups privados
+por usuário.
 O navegador guarda apenas tema e preferência de ocultação de valores; o service worker não armazena
 respostas da API.
 
@@ -41,6 +42,12 @@ Para iniciar todo o conjunto em contêineres, use `docker compose up -d`. O fron
 Para executar ou publicar a variante Cloudflare, consulte
 [implantação no Cloudflare](docs/cloudflare-deployment.md). O D1 começa vazio por decisão explícita;
 o PostgreSQL e os backups atuais são preservados como opção de retorno durante os testes.
+
+## Regra de manutenção
+
+Toda alteração deve atualizar o fluxo documentado, os documentos especializados afetados e o
+[CHANGELOG](CHANGELOG.md). Consulte a [regra de evolução e documentação](docs/change-management.md)
+e o [manual completo do site e da arquitetura Cloudflare](docs/site-and-cloudflare-flow.md).
 
 ## Qualidade
 

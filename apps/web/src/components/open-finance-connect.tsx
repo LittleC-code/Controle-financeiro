@@ -1,11 +1,15 @@
 import { Landmark, Link2 } from 'lucide-react';
-import { PluggyConnect } from 'react-pluggy-connect';
+import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api } from '../lib/api';
 import { Button, Card } from './ui';
 
-interface ConnectTokenResponse {
-  accessToken: string;
+interface SyncPluggyItemResponse {
+  itemId: string;
+  status: string;
+  connectorId: number | null;
+  accountsImported: number;
+  transactionsImported: number;
 }
 
 interface Notice {
@@ -14,22 +18,42 @@ interface Notice {
 }
 
 export function OpenFinanceConnect() {
-  const [connectToken, setConnectToken] = useState('');
+  const queryClient = useQueryClient();
+  const [itemId, setItemId] = useState('');
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState<Notice>();
 
-  async function openConnect() {
+  async function importItem() {
+    const normalizedItemId = itemId.trim();
+    if (!normalizedItemId) {
+      setNotice({ message: 'Informe o Item ID da conexão do Meu Pluggy.', tone: 'error' });
+      return;
+    }
+
     setLoading(true);
     setNotice(undefined);
-
     try {
-      const data = await api.post<ConnectTokenResponse>('/connect-token');
-      if (!data.accessToken) throw new Error('O servidor não retornou um Connect Token válido.');
-      setConnectToken(data.accessToken);
+      const result = await api.post<SyncPluggyItemResponse>('/pluggy/items/sync', {
+        itemId: normalizedItemId,
+      });
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['accounts'] }),
+        queryClient.invalidateQueries({ queryKey: ['transactions'] }),
+        queryClient.invalidateQueries({ queryKey: ['summary'] }),
+        queryClient.invalidateQueries({ queryKey: ['evolution'] }),
+        queryClient.invalidateQueries({ queryKey: ['categories-report'] }),
+      ]);
+      setItemId('');
+      setNotice({
+        message: `Conexão importada: ${result.accountsImported} contas e ${result.transactionsImported} lançamentos sincronizados. Status: ${result.status}.`,
+        tone: 'success',
+      });
     } catch (error) {
       setNotice({
         message:
-          error instanceof Error ? error.message : 'Não foi possível iniciar o Open Finance.',
+          error instanceof Error
+            ? error.message
+            : 'Não foi possível importar a conexão do Meu Pluggy.',
         tone: 'error',
       });
     } finally {
@@ -43,18 +67,31 @@ export function OpenFinanceConnect() {
         <Landmark size={22} />
       </span>
       <div className="open-finance-card__copy">
-        <h2>Conecte seu banco com Open Finance</h2>
-        <p>A autorização acontece no ambiente seguro da instituição e pode ser revogada.</p>
+        <h2>Conecte seu banco com Meu Pluggy</h2>
+        <p>
+          Conecte a conta em meu.pluggy.ai, vincule-a à Pluggy Demo App e cole aqui o Item ID da
+          conexão.
+        </p>
       </div>
       <div className="open-finance-card__action">
+        <label className="field">
+          Item ID
+          <input
+            value={itemId}
+            onChange={(event) => setItemId(event.target.value)}
+            placeholder="UUID da conexão Pluggy"
+            autoComplete="off"
+            spellCheck={false}
+            aria-label="Item ID do Meu Pluggy"
+          />
+        </label>
         <Button
           type="button"
           variant="secondary"
           loading={loading}
-          disabled={Boolean(connectToken)}
-          onClick={() => void openConnect()}
+          onClick={() => void importItem()}
         >
-          <Link2 size={17} /> Conectar banco
+          <Link2 size={17} /> Importar conexão
         </Button>
       </div>
 
@@ -67,27 +104,6 @@ export function OpenFinanceConnect() {
         >
           {notice.message}
         </p>
-      )}
-
-      {connectToken && (
-        <PluggyConnect
-          connectToken={connectToken}
-          includeSandbox={import.meta.env.DEV}
-          language="pt"
-          onClose={() => setConnectToken('')}
-          onSuccess={({ item }) => {
-            console.info('Conta conectada à Pluggy.', { itemId: item.id });
-            setConnectToken('');
-            setNotice({ message: 'Instituição conectada com sucesso.', tone: 'success' });
-          }}
-          onError={({ message }) => {
-            setNotice({ message: message || 'A conexão com a instituição falhou.', tone: 'error' });
-          }}
-          onLoadError={(error) => {
-            setConnectToken('');
-            setNotice({ message: error.message, tone: 'error' });
-          }}
-        />
       )}
     </Card>
   );

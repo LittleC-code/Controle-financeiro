@@ -2,6 +2,7 @@ export interface PluggyWebhookEvent {
   event: 'item/created' | 'item/updated' | 'item/error';
   eventId: string;
   itemId: string;
+  clientUserId: string;
   error?: { code?: string; message?: string };
   [key: string]: unknown;
 }
@@ -18,6 +19,7 @@ export interface Bindings {
 export interface Variables {
   requestId: string;
   userId: string;
+  tenantId: string;
   sessionId: string;
 }
 export type AppEnv = { Bindings: Bindings; Variables: Variables };
