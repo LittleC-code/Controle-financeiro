@@ -34,7 +34,11 @@ export function jsonError(c: Context<AppEnv>, error: unknown) {
     }),
   );
   return c.json(
-    { statusCode: 500, message: 'Erro interno. Tente novamente.', requestId: c.get('requestId') },
+    {
+      statusCode: 500,
+      message: 'Erro interno. Tente novamente.',
+      requestId: c.get('requestId'),
+    },
     500,
   );
 }
@@ -70,7 +74,7 @@ export function randomToken(size = 32) {
   return b64(crypto.getRandomValues(new Uint8Array(size)));
 }
 export async function hashPassword(password: string) {
-  const iterations = 210_000;
+  const iterations = 100_000;
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await crypto.subtle.importKey(
     'raw',
@@ -90,7 +94,7 @@ export async function verifyPassword(password: string, encoded: string) {
   const [algorithm, rawIterations, rawSalt, expected] = encoded.split('$');
   if (algorithm !== 'pbkdf2_sha256' || !rawIterations || !rawSalt || !expected) return false;
   const iterations = Number(rawIterations);
-  if (!Number.isInteger(iterations) || iterations < 100_000 || iterations > 1_000_000) return false;
+  if (!Number.isInteger(iterations) || iterations !== 100_000) return false;
   const key = await crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(password),
@@ -98,12 +102,16 @@ export async function verifyPassword(password: string, encoded: string) {
     false,
     ['deriveBits'],
   );
-  const derived = await crypto.subtle.deriveBits(
-    { name: 'PBKDF2', hash: 'SHA-256', salt: unb64(rawSalt) as BufferSource, iterations },
-    key,
-    256,
-  );
-  return timingSafeEqual(b64(new Uint8Array(derived)), expected);
+  try {
+    const derived = await crypto.subtle.deriveBits(
+      { name: 'PBKDF2', hash: 'SHA-256', salt: unb64(rawSalt) as BufferSource, iterations },
+      key,
+      256,
+    );
+    return timingSafeEqual(b64(new Uint8Array(derived)), expected);
+  } catch {
+    return false;
+  }
 }
 export function timingSafeEqual(left: string, right: string) {
   const a = new TextEncoder().encode(left),

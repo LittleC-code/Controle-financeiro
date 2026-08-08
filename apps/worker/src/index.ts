@@ -11,7 +11,7 @@ import {
 } from './finance';
 import { ApiError, jsonError } from './lib';
 import { backupRoutes, exportRoutes, importRoutes } from './portability';
-import { pluggyRoutes, pluggyWebhookRoutes, processPluggyQueue } from './pluggy';
+import { pluggyItemRoutes, pluggyRoutes, pluggyWebhookRoutes, processPluggyQueue } from './pluggy';
 import { reportRoutes } from './reports';
 import type { AppEnv, Bindings, PluggyWebhookEvent } from './types';
 const app = new Hono<AppEnv>();
@@ -55,6 +55,7 @@ api.route('/reports', reportRoutes);
 api.route('/exports', exportRoutes);
 api.route('/imports', importRoutes);
 api.route('/backups', backupRoutes);
+api.route('/pluggy', pluggyItemRoutes);
 api.route('/', pluggyRoutes);
 app.route('/api/v1', api);
 app.notFound((c) =>

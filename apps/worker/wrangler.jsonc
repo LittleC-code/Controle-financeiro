@@ -16,11 +16,11 @@
     {
       "binding": "DB",
       "database_name": "orbe-finance",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "3c3bc676-3cb0-431d-9821-186b3abdb51f",
       "migrations_dir": "migrations",
     },
   ],
-  "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "orbe-finance-backups" }],
+  "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "orbefinance" }],
   "queues": {
     "producers": [{ "binding": "PLUGGY_EVENTS", "queue": "orbe-pluggy-events" }],
     "consumers": [

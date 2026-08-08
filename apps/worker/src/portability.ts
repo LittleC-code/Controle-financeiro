@@ -4,6 +4,15 @@ import { ApiError, bodyAs, csvCell, nowIso, parseCsvLine, sha256 } from './lib';
 import type { AppEnv } from './types';
 import { transactionSchema } from './validation';
 const MAX = 10 * 1024 * 1024;
+function requireBackups(c: Context<AppEnv>) {
+  if (!c.env.BACKUPS)
+    throw new ApiError(
+      503,
+      'Backups ainda não estão habilitados nesta implantação.',
+      'Service Unavailable',
+    );
+  return c.env.BACKUPS;
+}
 async function snapshot(db: D1Database, userId: string) {
   const [user, accounts, categories, transactions, transfers, budgets, recurringTransactions] =
     await Promise.all([
@@ -189,6 +198,7 @@ importRoutes.post('/csv', async (c) => {
 
 export const backupRoutes = new Hono<AppEnv>();
 backupRoutes.get('/', async (c) => {
+  requireBackups(c);
   const r = await c.env.DB.prepare(
     'SELECT id,checksum,application_version applicationVersion,status,created_at createdAt FROM backups WHERE user_id=? ORDER BY created_at DESC',
   )
@@ -197,12 +207,13 @@ backupRoutes.get('/', async (c) => {
   return c.json(r.results);
 });
 backupRoutes.post('/', async (c) => {
+  const backups = requireBackups(c);
   const json = JSON.stringify(await snapshot(c.env.DB, c.get('userId')), null, 2),
     checksum = await sha256(json),
     id = crypto.randomUUID(),
     createdAt = nowIso(),
     key = `${c.get('userId')}/${createdAt.replaceAll(':', '-')}-${id}.json`;
-  await c.env.BACKUPS.put(key, json, {
+  await backups.put(key, json, {
     httpMetadata: { contentType: 'application/json; charset=utf-8' },
     customMetadata: { checksum, userId: c.get('userId'), schemaVersion: '1' },
   });
@@ -213,19 +224,20 @@ backupRoutes.post('/', async (c) => {
       .bind(id, c.get('userId'), key, checksum, createdAt)
       .run();
   } catch (e) {
-    await c.env.BACKUPS.delete(key);
+    await backups.delete(key);
     throw e;
   }
   return c.json({ id, checksum, applicationVersion: '1.0.0', status: 'COMPLETED', createdAt }, 201);
 });
 backupRoutes.post('/:id/restore', async (c) => {
+  const backups = requireBackups(c);
   const b = await c.env.DB.prepare(
     "SELECT id,object_key,checksum FROM backups WHERE id=? AND user_id=? AND status IN('COMPLETED','RESTORED')",
   )
     .bind(c.req.param('id'), c.get('userId'))
     .first<{ id: string; object_key: string; checksum: string }>();
   if (!b) throw new ApiError(404, 'Backup não encontrado.', 'Not Found');
-  const object = await c.env.BACKUPS.get(b.object_key);
+  const object = await backups.get(b.object_key);
   if (!object) throw new ApiError(404, 'Arquivo do backup não encontrado.', 'Not Found');
   const json = await object.text();
   if ((await sha256(json)) !== b.checksum)

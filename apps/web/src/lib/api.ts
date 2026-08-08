@@ -1,8 +1,9 @@
 import type { ApiError } from '@orbe/shared-types';
 
-const API_URL =
-  import.meta.env.VITE_API_URL ??
-  (import.meta.env.PROD ? '/api/v1' : 'http://localhost:3000/api/v1');
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const API_URL = (
+  configuredApiUrl || (import.meta.env.PROD ? '/api/v1' : 'http://localhost:3000/api/v1')
+).replace(/\/+$/, '');
 
 export class ApiRequestError extends Error {
   constructor(
